@@ -1,0 +1,31 @@
+Report 1 Query (Adrianna Meilin A. Reyes)
+SELECT 
+    w.work_no, 
+    w.lastname, 
+    w.frstname, 
+    w.category AS current_category, 
+    w.workstat AS current_state, 
+    COUNT(d.dep_no) AS deployment_count, 
+    COUNT(DISTINCT d.req_no) AS distinct_request_count, 
+    MIN(d.started) AS earliest_actual_start, 
+    MAX(d.started) AS latest_actual_start
+FROM workers w
+LEFT JOIN deployments d 
+    ON w.work_no = d.work_no 
+    AND d.started >= '2025-11-01'
+    AND d.started <= '2026-10-31'
+    -- AND d.depstat = 'Ended'
+WHERE w.regdate <= '2026-10-31'
+    -- AND w.work_no = 'WK-0001'
+    -- AND w.category = 'Administrative'
+    -- AND w.workstat = 'Available'
+GROUP BY 
+    w.work_no, 
+    w.lastname, 
+    w.frstname, 
+    w.category, 
+    w.workstat
+HAVING COUNT(d.dep_no) >= 0
+ORDER BY 
+    deployment_count DESC, 
+    w.work_no ASC;
