@@ -1,4 +1,4 @@
-Report 1 (Adrianna Meilin A. Reyes)
+Report 1 (Adrianna Meilin Reyes)
 SELECT 
     w.work_no, 
     w.lastname, 
@@ -31,13 +31,13 @@ ORDER BY
     w.work_no ASC;
 
 ========================================================
-Report 2 ()
+Report 2 (Ethan Isaiah Gadin)
 
 ========================================================
-Report 3 ()
+Report 3 (Quintin Lim)
 
 ========================================================
-Report 4 (Adrianna Meilin A. Reyes)
+Report 4 (Adrianna Meilin Reyes)
 SELECT 
     c.clientno, 
     c.cliname, 
