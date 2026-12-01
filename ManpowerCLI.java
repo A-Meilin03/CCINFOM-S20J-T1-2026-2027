@@ -77,7 +77,6 @@ public class ManpowerCLI {
         return false;
     }
 
-    // --- REPORT PROMPTS ---
 
     private void executeReport1() throws SQLException {
         System.out.println("\n-- Report 1 Configuration --");
@@ -112,7 +111,6 @@ public class ManpowerCLI {
         member4Service.printReport4RecordedAttendance(start, end, minEntries, minHours);
     }
 
-    // --- INPUT HELPERS ---
 
     private LocalDate promptDate(String prompt) {
         while (true) {
