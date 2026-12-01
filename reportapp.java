@@ -62,7 +62,34 @@ public class reportapp{
   }
   
   private static void report3(String filename, String thing /*add other args*/){
-    
+    String sql = """
+      SELECT
+          c.clientno,
+          c.cliname,
+          r.category,
+          d.depstat,
+          COUNT(d.dep_no) AS total_deployments,
+          COUNT(DISTINCT d.work_no) AS distinct_workers,
+        
+      FROM    deployments d    JOIN    requests r
+                               ON      d.req_no = r.req_no,
+                               JOIN    clients c
+                               ON      r.clientno = c.clientno,
+      WHERE 
+          a.workdate >= '2025-11-01'
+      AND 
+          a.workdate <= '2026-10-31'
+      
+      GROUP BY
+          c.clientno,
+          c.cliname,
+          r.category,
+          d.depstat,
+      ORDER BY
+          c.cliname ASC,
+          r.category ASC,
+          d.depstat ASC;
+        """;
   }
   
   private static void report4(String filename, String thing /*add other args*/){
