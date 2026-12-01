@@ -66,7 +66,36 @@ public class reportapp{
   }
   
   private static void report4(String filename, String thing /*add other args*/){
-    
+    String sql = """
+      SELECT
+        c.clientno,
+        c.cliname,
+        a.attstat AS attendane_state,
+        COUNT(a.workdate) AS attendance_entry_count,
+        COUNT(DISTINCT d.work_no) AS distinct_worker_count,
+        SUM(a.hours) AS total_recorded_hours
+      FROM  clients c  JOIN  requests r
+                       ON    c.clientno = r.clientno
+                       JOIN  deployments d
+                       ON    r.req_no = d.req_no
+                       JOIN  attendance a
+                       ON    d.dep_no = a.dep_no
+      WHERE  a.workdate >= '2025-11-01'
+      AND    a.workdate <= '2026-10-31'
+      
+      GROUP BY
+        c.client_no,
+        c.cliname,
+        a.attstat,
+      
+      HAVING COUNT(a.workdate) >= 1
+      AND COALESCE(SUM(a.hours),0) >= 0
+
+      ORDER BY
+        total_recorded_hours DESC,
+        c.clientno ASC;
+        a.attstat ASC;
+      """;
   }
 
   private static void exporttocsv(/*args*/){
