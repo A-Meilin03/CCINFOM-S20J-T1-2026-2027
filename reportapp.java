@@ -26,15 +26,47 @@ public class reportapp{
 
   //i haven't checked the statements for the reports yet oops
   private static void report1(String filename, String thing /*add other args*/){
+    String sql = """
+      SELECT
+        w.work_no,
+        w.lastname,
+        w.frstname,
+        w.category AS current_category,
+        w.workstat AS current_state,
+        COUNT(d.dep_no) AS deployment_count,
+        COUNT(DISTINCT d.req_no) AS distinct_request_count,
+        MIN(d.started) AS earliest_actual_start,
+        MAX(d.started) AS latest_actual_start,
+      FROM 
+        workers w    LEFT JOIN  deployments d
+                     ON         w.work_no = d.work_no,
+                     AND        d.started >= '2025-11-01'
+                     AND        d.started <= '2026-10-31'
+      WHERE
+        w.regdate <= '2026-10-31'
+      GROUP BY
+        w.work_no,
+        w.lastame,
+        w.frstname,
+        w.category,
+        w.workstat,
+      HAVING COUNT (d.dep_no) >= 0
+      ORDER BY
+        deployment_count DESC,
+        w.work_no ASC;
+      """;
   }
 
   private static void report2(String filename, String thing /*add other args*/){
+    
   }
   
   private static void report3(String filename, String thing /*add other args*/){
+    
   }
   
   private static void report4(String filename, String thing /*add other args*/){
+    
   }
 
   private static void exporttocsv(/*args*/){
