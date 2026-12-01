@@ -39,7 +39,12 @@ Report 3 (Quintin Lim)
 -- current deployment state, counts/distinct workers);
 
 SELECT
-    -- statements
+    c.clientno,
+    c.cliname,
+    r.category,
+    d.depstat,
+    COUNT(d.dep_no) AS total_deployments,
+    COUNT(DISTINCT d.work_no) AS distinct_workers,
     
 FROM    
     deployments d    JOIN    requests r
@@ -50,6 +55,16 @@ WHERE
     a.workdate >= '2025-11-01'
 AND 
     a.workdate <= '2026-10-31'
+
+GROUP BY
+    c.clientno,
+    c.cliname,
+    r.category,
+    d.depstat,
+ORDER BY
+    c.cliname ASC,
+    r.category ASC,
+    d.depstat ASC;
     
 
 
