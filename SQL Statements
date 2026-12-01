@@ -35,6 +35,23 @@ Report 2 (Ethan Isaiah Gadin)
 
 ========================================================
 Report 3 (Quintin Lim)
+-- R3 deployment/request/client (actual starts,
+-- current deployment state, counts/distinct workers);
+
+SELECT
+    -- statements
+    
+FROM    
+    deployments d    JOIN    requests r
+                     ON      d.req_no = r.req_no,
+                     JOIN    clients c
+                     ON      r.clientno = c.clientno,
+WHERE 
+    a.workdate >= '2025-11-01'
+AND 
+    a.workdate <= '2026-10-31'
+    
+
 
 ========================================================
 Report 4 (Adrianna Meilin Reyes)
