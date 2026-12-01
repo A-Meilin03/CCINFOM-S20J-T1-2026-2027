@@ -1,4 +1,4 @@
-import java.io.FileWriter;
+/* import java.io.FileWriter;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.nio.file.Files;
@@ -25,7 +25,7 @@ public class reportapp{
 
 
   //i haven't checked the statements for the reports yet oops
-  private static void report1(String filename, String thing /*add other args*/){
+  private static void report1(String filename, String thing){
     String sql = """
       SELECT
         w.work_no,
@@ -57,11 +57,11 @@ public class reportapp{
       """;
   }
 
-  private static void report2(String filename, String thing /*add other args*/){
+  private static void report2(String filename, String thing){
     
   }
   
-  private static void report3(String filename, String thing /*add other args*/){
+  private static void report3(String filename, String thing){
     String sql = """
       SELECT
           c.clientno,
@@ -92,7 +92,7 @@ public class reportapp{
         """;
   }
   
-  private static void report4(String filename, String thing /*add other args*/){
+  private static void report4(String filename, String thing){
     String sql = """
       SELECT
         c.clientno,
@@ -125,7 +125,7 @@ public class reportapp{
       """;
   }
 
-  private static void exporttocsv(/*args*/){
+  private static void exporttocsv(){
     //to add
   }
   
@@ -136,3 +136,4 @@ public class reportapp{
   
   
 }
+*/
