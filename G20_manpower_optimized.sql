@@ -1,7 +1,7 @@
 CREATE DATABASE IF NOT EXISTS `G20_manpower`;
 USE `G20_manpower`;
 
--- 1. Normalization Lookups
+
 CREATE TABLE `work_categories` (
   `category_name` VARCHAR(50) NOT NULL PRIMARY KEY
 ) ENGINE=InnoDB;
@@ -15,7 +15,7 @@ CREATE TABLE `localities` (
   UNIQUE KEY `uq_locality` (`brgycode`, `citycode`)
 ) ENGINE=InnoDB;
 
--- 2. Core Entities
+
 CREATE TABLE `workers` (
  `work_no` VARCHAR(16) NOT NULL PRIMARY KEY,
  `lastname` VARCHAR(80) NOT NULL,
@@ -63,7 +63,7 @@ CREATE TABLE `requests` (
  KEY `ix_req_received` (`received`)
 ) ENGINE=InnoDB;
 
--- 3. Request Subtypes
+
 CREATE TABLE `fixed_term_requests` (
  `req_no` VARCHAR(24) NOT NULL PRIMARY KEY,
  `endplan` DATE NOT NULL,
@@ -78,7 +78,7 @@ CREATE TABLE `ongoing_requests` (
  CONSTRAINT `fk_ongoing_req` FOREIGN KEY (`req_no`) REFERENCES `requests` (`req_no`) ON DELETE CASCADE
 ) ENGINE=InnoDB;
 
--- 4. Operational Tables
+
 CREATE TABLE `extensions` (
  `req_no` VARCHAR(24) NOT NULL,
  `ext_no` SMALLINT UNSIGNED NOT NULL,
